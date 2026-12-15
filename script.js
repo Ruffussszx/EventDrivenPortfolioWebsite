@@ -1,382 +1,546 @@
-const projects = [
-    {
-        number: "01",
-        title: "Personal Introduction",
-        description: "My first HTML activity introducing myself, my name, age, and personal motto.",
-        tech: ["HTML"],
-        preview: "activity1.html"
-    },
-    {
-        number: "02",
-        title: "Favorite Anime & Colors",
-        description: "An HTML activity featuring my favorite anime, characters, and colors using lists.",
-        tech: ["HTML", "Lists"],
-        preview: "activity2.html"
-    },
-    {
-        number: "03",
-        title: "Favorite Character Gallery",
-        description: "A gallery displaying my favorite anime characters using HTML tables and images.",
-        tech: ["HTML", "Images", "Tables"],
-        preview: "activity3.html"
-    },
-    {
-        number: "04",
-        title: "HTML Frame Layout",
-        description: "A webpage layout demonstrating the organization of different page sections.",
-        tech: ["HTML", "Frames"],
-        preview: "activity4/index.html"
-    },
-    {
-        number: "05",
-        title: "JavaScript Alert",
-        description: "An introduction to JavaScript alerts and basic browser interaction.",
-        tech: ["HTML", "JavaScript"],
-        preview: "activity5.html"
-    },
-    {
-        number: "06",
-        title: "JavaScript Prompt",
-        description: "A JavaScript activity demonstrating user input through prompt dialogs.",
-        tech: ["HTML", "JavaScript"],
-        preview: "activity6.html"
-    },
-    {
-        number: "07",
-        title: "Arithmetic Operations",
-        description: "A practical activity demonstrating basic mathematical operations.",
-        tech: ["HTML", "JavaScript"],
-        preview: "activity7/activity7.html"
-    },
-    {
-        number: "08",
-        title: "JavaScript Loops",
-        description: "An activity exploring repeated execution using JavaScript loops.",
-        tech: ["HTML", "JavaScript"],
-        preview: "activity8/activity8.html"
-    },
-    {
-        number: "09",
-        title: "Random Number Generator",
-        description: "An interactive activity generating random numbers.",
-        tech: ["HTML", "JavaScript"],
-        preview: "activity9/activity9.html"
-    },
-    {
-        number: "10",
-        title: "DOM Mouse Events",
-        description: "An interactive activity demonstrating JavaScript mouse events.",
-        tech: ["HTML", "CSS", "DOM"],
-        preview: "activity10/activity10.html"
-    },
-    {
-        number: "11",
-        title: "Random Name Picker",
-        description: "An activity demonstrating random selection and JavaScript arrays.",
-        tech: ["HTML", "CSS", "JavaScript"],
-        preview: "activity11/activity11.html"
-    },
-    {
-        number: "12",
-        title: "API Integration",
-        description: "An activity exploring data retrieval and working with external APIs.",
-        tech: ["HTML", "JavaScript", "API"],
-        preview: "activity12/index.html"
-    },
-    {
-        number: "13",
-        title: "Interactive Map",
-        description: "An interactive map activity using web mapping technologies.",
-        tech: ["HTML", "JavaScript", "Maps"],
-        preview: "activity13/index.html"
-    }
+
+/* ==========================================
+   VYNN GILIG - STUDENT PORTFOLIO
+   Main JavaScript
+========================================== */
+
+// FIX: Declare revealObserver before rendering activity cards.
+let revealObserver;
+
+
+/* ==========================================
+   ACTIVITY DATA
+========================================== */
+
+const activities = [
+  {
+    number: "01",
+    title: "Activity 1",
+    description: "Add the actual description of your first activity here.",
+    technologies: ["ADD TECHNOLOGY"],
+    icon: "01",
+    href: "./activity1.html"
+  },
+  {
+    number: "02",
+    title: "Activity 2",
+    description: "Add the actual description of your second activity here.",
+    technologies: ["ADD TECHNOLOGY"],
+    icon: "02",
+    href: "./activity2.html"
+  },
+  {
+    number: "03",
+    title: "Activity 3",
+    description: "Add the actual description of your third activity here.",
+    technologies: ["ADD TECHNOLOGY"],
+    icon: "03",
+    href: "./activity3.html"
+  },
+  {
+    number: "04",
+    title: "Activity 4",
+    description: "Add the actual description of your fourth activity here.",
+    technologies: ["ADD TECHNOLOGY"],
+    icon: "04",
+    href: "./activity4/index.html"
+  },
+  {
+    number: "05",
+    title: "Activity 5",
+    description: "Add the actual description of your fifth activity here.",
+    technologies: ["ADD TECHNOLOGY"],
+    icon: "05",
+    href: "./activity5.html"
+  },
+  {
+    number: "06",
+    title: "Activity 6",
+    description: "Add the actual description of your sixth activity here.",
+    technologies: ["ADD TECHNOLOGY"],
+    icon: "06",
+    href: "./activity6.html"
+  },
+  {
+    number: "07",
+    title: "Activity 7",
+    description: "Add the actual description of your seventh activity here.",
+    technologies: ["ADD TECHNOLOGY"],
+    icon: "07",
+    href:"./Activity7/activity7.html"
+  },
+  {
+    number: "08",
+    title: "Activity 8",
+    description: "Add the actual description of your eighth activity here.",
+    technologies: ["ADD TECHNOLOGY"],
+    icon: "08",
+    href: "./activity8/activity8.html"
+  },
+  {
+    number: "09",
+    title: "Activity 9",
+    description: "Add the actual description of your ninth activity here.",
+    technologies: ["ADD TECHNOLOGY"],
+    icon: "09",
+    href: "./activity9/activity9.html"
+  },
+  {
+    number: "10",
+    title: "Activity 10",
+    description: "Add the actual description of your tenth activity here.",
+    technologies: ["ADD TECHNOLOGY"],
+    icon: "10",
+    href: "./activity10/activity10.html"
+  },
+  {
+    number: "11",
+    title: "Activity 11",
+    description: "Add the actual description of your eleventh activity here.",
+    technologies: ["ADD TECHNOLOGY"],
+    icon: "11",
+    href: "./activity11/activity11.html"
+  },
+  {
+    number: "12",
+    title: "Activity 12",
+    description: "Add the actual description of your twelfth activity here.",
+    technologies: ["ADD TECHNOLOGY"],
+    icon: "12",
+    href: "./activity12/index.html"
+  },
+  {
+    number: "13",
+    title: "Activity 13",
+    description: "Add the actual description of your thirteenth activity here.",
+    technologies: ["ADD TECHNOLOGY"],
+    icon: "13",
+    href: "./activity13/index.html"
+  }
 ];
 
 
-const palette = [
-    ["#f4dfe2", "#e32636"],
-    ["#f0dadd", "#a80f20"],
-    ["#ead8dc", "#d42b43"],
-    ["#f2e2e3", "#b51d32"],
-    ["#f1dce0", "#e32636"],
-    ["#ead5d9", "#861326"],
-    ["#f4e0e2", "#d42b43"],
-    ["#f0d9dc", "#a80f20"],
-    ["#ead5d8", "#e32636"],
-    ["#f2dfe2", "#991a2b"],
-    ["#f3e1e3", "#c1263a"],
-    ["#ead5d9", "#e32636"],
-    ["#f2dfe1", "#a80f20"]
-];
+/* ==========================================
+   HELPER FUNCTION: ESCAPE HTML
+========================================== */
 
-
-const grid = document.getElementById("projectGrid");
-
-projects.forEach((project, index) => {
-
-    const card = document.createElement("article");
-
-    card.className = "project-card reveal";
-
-    card.innerHTML = `
-        <div class="project-preview"
-            style="
-            --preview-bg:${palette[index][0]};
-            --preview-accent:${palette[index][1]}
-            ">
-
-            <span class="preview-number">
-                ACT / ${project.number}
-            </span>
-
-            <div class="preview-window">
-                <div class="preview-window-bar"></div>
-                <div class="preview-window-line"></div>
-                <div class="preview-window-line short"></div>
-                <div class="preview-window-line smaller"></div>
-            </div>
-
-        </div>
-
-        <div class="project-body">
-
-            <div class="project-index">
-                ACTIVITY ${project.number}
-            </div>
-
-            <h3>${project.title}</h3>
-
-            <p>${project.description}</p>
-
-            <div class="tech-tags">
-                ${project.tech.map(item =>
-                    `<span>${item}</span>`
-                ).join("")}
-            </div>
-
-            <button class="project-button"
-                type="button"
-                data-project="${index}">
-
-                View project <span>↗</span>
-
-            </button>
-
-        </div>
-    `;
-
-    grid.appendChild(card);
-
-});
-
-
-const modal = document.getElementById("projectModal");
-
-const frame = document.getElementById("projectFrame");
-
-const modalTitle = document.getElementById("modalTitle");
-
-const modalMeta = document.getElementById("modalMeta");
-
-const closeButton = document.querySelector(".modal-close");
-
-let lastFocused = null;
-
-
-function openProject(index) {
-
-    const project = projects[index];
-
-    if (!project) return;
-
-    lastFocused = document.activeElement;
-
-    modalTitle.textContent = project.title;
-
-    modalMeta.textContent =
-        `ACTIVITY ${project.number} / ${project.tech.join(" + ")}`;
-
-    frame.src = project.preview;
-
-    modal.hidden = false;
-
-    document.body.classList.add("modal-open");
-
-    closeButton.focus();
-
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
 }
 
 
-function closeProject() {
-
-    if (modal.hidden) return;
-
-    modal.hidden = true;
-
-    frame.src = "about:blank";
-
-    document.body.classList.remove("modal-open");
-
-    if (lastFocused) {
-        lastFocused.focus();
-    }
-
-}
-
-
-grid.addEventListener("click", (event) => {
-
-    const button = event.target.closest(".project-button");
-
-    if (button) {
-        openProject(Number(button.dataset.project));
-    }
-
-});
-
-
-closeButton.addEventListener("click", closeProject);
-
-
-
-modal.addEventListener("click", (event) => {
-
-    if (event.target === modal) {
-        closeProject();
-    }
-
-});
-
-
-// Escape key
-
-document.addEventListener("keydown", (event) => {
-
-    if (event.key === "Escape" && !modal.hidden) {
-        closeProject();
-    }
-
-});
-
-const menuToggle = document.querySelector(".menu-toggle");
-
-const navLinks = document.querySelector(".nav-links");
-
-
-menuToggle.addEventListener("click", () => {
-
-    const isOpen = navLinks.classList.toggle("open");
-
-    menuToggle.setAttribute(
-        "aria-expanded",
-        String(isOpen)
-    );
-
-});
-
-
-navLinks.addEventListener("click", (event) => {
-
-    if (event.target.matches("a")) {
-
-        navLinks.classList.remove("open");
-
-        menuToggle.setAttribute("aria-expanded", "false");
-
-    }
-
-});
-
-
-const revealObserver = new IntersectionObserver(
-
-    (entries) => {
-
-        entries.forEach((entry) => {
-
-            if (entry.isIntersecting) {
-
-                entry.target.classList.add("visible");
-
-                revealObserver.unobserve(entry.target);
-
-            }
-
-        });
-
-    },
-
-    {
-        threshold: 0.12
-    }
-
-);
-
+/* ==========================================
+   SCROLL REVEAL ANIMATIONS
+========================================== */
 
 function observeRevealElements() {
+  const elements = document.querySelectorAll(".reveal:not(.show)");
 
-    document.querySelectorAll(".reveal:not(.visible)")
-        .forEach((item) => {
+  // Show elements immediately if IntersectionObserver
+  // is not supported by the browser.
+  if (!("IntersectionObserver" in window)) {
+    elements.forEach(element => {
+      element.classList.add("show");
+    });
+    return;
+  }
 
-            revealObserver.observe(item);
+  if (revealObserver) {
+    revealObserver.disconnect();
+  }
 
-        });
+  revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.12
+  });
 
+  elements.forEach(element => {
+    revealObserver.observe(element);
+  });
 }
+
+
+/* ==========================================
+   GENERATE ACTIVITY CARDS
+========================================== */
+
+const projectsGrid = document.getElementById("projectsGrid");
+
+function renderActivities() {
+  if (!projectsGrid) {
+    console.error("Activity container #projectsGrid was not found.");
+    return;
+  }
+
+  projectsGrid.innerHTML = activities.map(activity => `
+    <a
+      class="project-card reveal"
+      href="${escapeHTML(activity.href)}"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Open ${escapeHTML(activity.title)} in a new tab"
+    >
+
+      <div class="project-number">
+        <span>ACTIVITY / ${escapeHTML(activity.number)}</span>
+        <span>↗</span>
+      </div>
+
+      <div class="project-icon">
+        ${escapeHTML(activity.icon)}
+      </div>
+
+      <h3>${escapeHTML(activity.title)}</h3>
+
+      <p>${escapeHTML(activity.description)}</p>
+
+      <div class="project-tags">
+        ${activity.technologies.map(tech =>
+          `<span>${escapeHTML(tech)}</span>`
+        ).join("")}
+      </div>
+
+      <div class="project-action">
+        <span>VIEW PROJECT</span>
+        <span>↗</span>
+      </div>
+
+    </a>
+  `).join("");
+
+  // Apply reveal animation after cards are created.
+  observeRevealElements();
+
+  console.log("Successfully displayed " + activities.length + " activities.");
+}
+
+// Generate the cards.
+renderActivities();
+
+
+/* ==========================================
+   MOBILE NAVIGATION
+========================================== */
+
+const menuToggle = document.getElementById("menuToggle");
+const navMenu = document.getElementById("navMenu");
+const navLinks = document.querySelectorAll(".nav-link");
+
+if (menuToggle && navMenu) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = navMenu.classList.toggle("open");
+
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+  });
+}
+
+navLinks.forEach(link => {
+  link.addEventListener("click", () => {
+    if (navMenu) {
+      navMenu.classList.remove("open");
+    }
+
+    if (menuToggle) {
+      menuToggle.textContent = "☰";
+      menuToggle.setAttribute("aria-expanded", "false");
+    }
+  });
+});
+
+
+/* ==========================================
+   ACTIVE NAVIGATION ON SCROLL
+========================================== */
+
+const sections = document.querySelectorAll("main section[id]");
+
+function updateActiveNavigation() {
+  let currentSection = "home";
+
+  sections.forEach(section => {
+    const sectionTop = section.offsetTop - 150;
+
+    if (window.scrollY >= sectionTop) {
+      currentSection = section.id;
+    }
+  });
+
+  navLinks.forEach(link => {
+    link.classList.toggle(
+      "active",
+      link.getAttribute("href") === `#${currentSection}`
+    );
+  });
+}
+
+window.addEventListener("scroll", updateActiveNavigation);
+
+
+/* ==========================================
+   INITIALIZE REVEAL ANIMATIONS
+========================================== */
+
+document.querySelectorAll(
+  ".section-heading, .about-card, .detail-card, .tech-card, .contact-info, .map-container"
+).forEach(element => {
+  element.classList.add("reveal");
+});
 
 observeRevealElements();
 
-grid.querySelectorAll(".reveal").forEach((item) => {
 
-    revealObserver.observe(item);
+/* ==========================================
+   BACK TO TOP BUTTON
+========================================== */
 
-});
+const backToTop = document.getElementById("backToTop");
 
-const navObserver = new IntersectionObserver(
+if (backToTop) {
+  window.addEventListener("scroll", () => {
+    backToTop.classList.toggle("visible", window.scrollY > 500);
+  });
 
-    (entries) => {
-
-        entries.forEach((entry) => {
-
-            if (!entry.isIntersecting) return;
-
-            document.querySelectorAll(".nav-links a")
-                .forEach((link) => {
-
-                    link.classList.toggle(
-                        "active",
-                        link.getAttribute("href") ===
-                        `#${entry.target.id}`
-                    );
-
-                });
-
-        });
-
-    },
-
-    {
-        rootMargin: "-40% 0px -55%",
-        threshold: 0
-    }
-
-);
-
-
-document.querySelectorAll("main section[id]")
-    .forEach((section) => {
-
-        navObserver.observe(section);
-
+  backToTop.addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
     });
+  });
+}
 
-const navWrap = document.querySelector(".nav-wrap");
 
-window.addEventListener("scroll", () => {
+/* ==========================================
+   FOOTER YEAR
+========================================== */
 
-    navWrap.classList.toggle(
-        "scrolled",
-        window.scrollY > 20
+const yearElement = document.getElementById("year");
+
+if (yearElement) {
+  yearElement.textContent = new Date().getFullYear();
+}
+
+
+/* ==========================================
+   LEAFLET INTERACTIVE MAP
+========================================== */
+
+/*
+  Set HOME_SEARCH to a public landmark or barangay
+  if you want a home-area marker.
+
+  Avoid publishing your private house address.
+
+  The map uses OpenStreetMap and Nominatim.
+*/
+
+const HOME_SEARCH = "";
+
+const mapElement = document.getElementById("map");
+
+if (mapElement && typeof L !== "undefined") {
+
+  // Initial map view: Manolo Fortich, Bukidnon.
+  const map = L.map("map", {
+    scrollWheelZoom: false
+  }).setView([8.369, 124.865], 13);
+
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution:
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    maxZoom: 19
+  }).addTo(map);
+
+
+  /* MAP LOCATIONS */
+
+  const locations = [
+    {
+      name: "Home",
+      query: HOME_SEARCH,
+      category: "Personal Location"
+    },
+    {
+      name: "Northern Bukidnon State College",
+      query: "Northern Bukidnon State College, Manolo Fortich, Bukidnon, Philippines",
+      category: "School"
+    },
+    {
+      name: "Jollibee",
+      query: "Jollibee, Manolo Fortich, Bukidnon, Philippines",
+      category: "Restaurant"
+    },
+    {
+      name: "Church",
+      query: "Catholic Church, Manolo Fortich, Bukidnon, Philippines",
+      category: "Religious Location"
+    },
+    {
+      name: "Police Station",
+      query: "Police Station, Manolo Fortich, Bukidnon, Philippines",
+      category: "Public Service"
+    },
+    {
+      name: "Fire Station",
+      query: "Fire Station, Manolo Fortich, Bukidnon, Philippines",
+      category: "Emergency Service"
+    },
+    {
+      name: "Municipal Hall",
+      query: "Municipal Hall, Manolo Fortich, Bukidnon, Philippines",
+      category: "Government"
+    },
+    {
+      name: "Public Market",
+      query: "Public Market, Manolo Fortich, Bukidnon, Philippines",
+      category: "Community"
+    },
+    {
+      name: "Health Center",
+      query: "Health Center, Manolo Fortich, Bukidnon, Philippines",
+      category: "Healthcare"
+    },
+    {
+      name: "Community Park",
+      query: "Park, Manolo Fortich, Bukidnon, Philippines",
+      category: "Recreation"
+    }
+  ];
+
+
+  /* MAP MARKER GROUP */
+
+  const markerGroup = L.featureGroup().addTo(map);
+
+
+  /* CUSTOM MARKER ICON */
+
+  const markerIcon = L.divIcon({
+    className: "custom-map-marker",
+    html: `
+      <div style="
+        width: 17px;
+        height: 17px;
+        border-radius: 50%;
+        background: #f04455;
+        border: 3px solid white;
+        box-shadow: 0 0 15px #f04455;
+      "></div>
+    `,
+    iconSize: [17, 17],
+    iconAnchor: [8, 8]
+  });
+
+
+  /* DELAY HELPER */
+
+  const delay = ms =>
+    new Promise(resolve => setTimeout(resolve, ms));
+
+
+  /* LOCATION SEARCH */
+
+  async function geocodeLocation(query) {
+    const url = new URL(
+      "https://nominatim.openstreetmap.org/search"
     );
 
-}, { passive: true });
+    url.searchParams.set("q", query);
+    url.searchParams.set("format", "jsonv2");
+    url.searchParams.set("limit", "1");
+
+    const response = await fetch(url.toString(), {
+      headers: {
+        "Accept": "application/json"
+      }
+    });
+
+    if (!response.ok) {
+      throw new Error("Location lookup failed");
+    }
+
+    const results = await response.json();
+
+    return results.length ? results[0] : null;
+  }
+
+
+  /* LOAD MAP MARKERS */
+
+  async function loadMapMarkers() {
+    let found = 0;
+
+    for (const location of locations) {
+
+      // Skip empty home location.
+      if (!location.query.trim()) {
+        continue;
+      }
+
+      try {
+        const result = await geocodeLocation(location.query);
+
+        if (result) {
+          const lat = Number(result.lat);
+          const lon = Number(result.lon);
+
+          const marker = L.marker([lat, lon], {
+            icon: markerIcon
+          });
+
+          marker.bindPopup(`
+            <strong>${escapeHTML(location.name)}</strong>
+            <br>
+            <span>${escapeHTML(location.category)}</span>
+          `);
+
+          marker.addTo(markerGroup);
+          found++;
+
+        } else {
+          console.warn("Location not found:", location.name);
+        }
+
+      } catch (error) {
+        console.warn(
+          "Could not load marker:",
+          location.name,
+          error
+        );
+      }
+
+      // Respect Nominatim's public usage limit.
+      await delay(1100);
+    }
+
+    if (found > 0) {
+      map.fitBounds(markerGroup.getBounds(), {
+        padding: [30, 30],
+        maxZoom: 14
+      });
+    }
+
+    console.log("Map markers loaded:", found);
+  }
+
+
+  // Start loading map markers.
+  loadMapMarkers();
+
+  // Fix map sizing.
+  setTimeout(() => {
+    map.invalidateSize();
+  }, 500);
+}
