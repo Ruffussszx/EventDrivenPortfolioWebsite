@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
     {
       number: "01",
       title: "Activity 1",
-      description: "Add the actual description of your first activity here.",
+      description: "Cha Hae-in",
       technologies: ["HTML", "CSS"],
       icon: "01",
       href: "./activity1.html",
@@ -35,99 +35,110 @@ document.addEventListener("DOMContentLoaded", () => {
     {
       number: "02",
       title: "Activity 2",
-      description: "Add the actual description of your second activity here.",
+      description: "Roxy Migurdia",
       technologies: ["HTML", "CSS"],
       icon: "02",
       href: "./activity2.html",
-      image: "./images/norn.jpg"
+      image: "./images/roxy2.png"
     },
     {
       number: "03",
       title: "Activity 3",
-      description: "Add the actual description of your third activity here.",
+      description: "Eris Greyrat",
       technologies: ["HTML", "CSS"],
       icon: "03",
-      href: "./activity3.html"
+      href: "./activity3.html",
+      image: "./images/eris.png"
     },
     {
       number: "04",
       title: "Activity 4",
-      description: "Add the actual description of your fourth activity here.",
+      description: "Shizuka Nanahoshi",
       technologies: ["HTML", "CSS"],
       icon: "04",
-      href: "./activity4/index.html"
+      href: "./activity4/index.html",
+      image: "./images/shizuka.jpg"
     },
     {
       number: "05",
       title: "Activity 5",
-      description: "Add the actual description of your fifth activity here.",
+      description: "Aisha Greyrat",
       technologies: ["JAVASCRIPT"],
       icon: "05",
-      href: "./activity5.html"
+      href: "./activity5.html",
+      image: "./images/aishaa.jpg"
     },
     {
       number: "06",
       title: "Activity 6",
-      description: "Add the actual description of your sixth activity here.",
+      description: "Sylphiette Greyrat",
       technologies: ["JAVASCRIPT"],
       icon: "06",
-      href: "./activity6.html"
+      href: "./activity6.html",
+      image: "./images/sylphyy.jpg"
     },
     {
       number: "07",
       title: "Activity 7",
-      description: "Add the actual description of your seventh activity here.",
+      description: "Elinalise Dragonroad",
       technologies: ["JAVASCRIPT"],
       icon: "07",
-      href: "./Activity7/activity7.html"
+      href: "./Activity7/activity7.html",
+      image: "./images/elinalise.jpg"
     },
     {
       number: "08",
       title: "Activity 8",
-      description: "Add the actual description of your eighth activity here.",
+      description: "Linia Dedoldia",
       technologies: ["JAVASCRIPT"],
       icon: "08",
-      href: "./activity8/activity8.html"
+      href: "./activity8/activity8.html",
+      image: "./images/linia.jpg"
     },
     {
       number: "09",
       title: "Activity 9",
-      description: "Add the actual description of your ninth activity here.",
+      description: "Pursena Adoldia",
       technologies: ["DOM EVENTS"],
       icon: "09",
-      href: "./activity9/activity9.html"
+      href: "./activity9/activity9.html",
+      image: "./images/pursena.jpg"
     },
     {
       number: "10",
       title: "Activity 10",
-      description: "Add the actual description of your tenth activity here.",
+      description: "Zenith Greyrat",
       technologies: ["DOM EVENTS"],
       icon: "10",
-      href: "./activity10/activity10.html"
+      href: "./activity10/activity10.html",
+      image: "./images/zenith.jpg"
     },
     {
       number: "11",
       title: "Activity 11",
-      description: "Add the actual description of your eleventh activity here.",
+      description: "Lilia Greyrat",
       technologies: ["WEB DEV"],
       icon: "11",
-      href: "./activity11/activity11.html"
+      href: "./activity11/activity11.html",
+      image: "./images/lilia.jpg"
     },
     {
       number: "12",
       title: "Activity 12",
-      description: "Add the actual description of your twelfth activity here.",
+      description: "Ariel Asura",
       technologies: ["WEB DEV"],
       icon: "12",
-      href: "./activity12/index.html"
+      href: "./activity12/index.html",
+      image: "./images/ariel.jpg"
     },
     {
       number: "13",
       title: "Activity 13",
-      description: "Add the actual description of your thirteenth activity here.",
+      description: "Tawata Kanae",
       technologies: ["WEB DEV"],
       icon: "13",
-      href: "./activity13/index.html"
+      href: "./activity13/index.html",
+      image: "./images/tawata.jpg"
     }
   ];
 
