@@ -29,7 +29,8 @@ document.addEventListener("DOMContentLoaded", () => {
       description: "Add the actual description of your first activity here.",
       technologies: ["HTML", "CSS"],
       icon: "01",
-      href: "./activity1.html"
+      href: "./activity1.html",
+      image: "./images/chahaein.png"
     },
     {
       number: "02",
@@ -37,7 +38,8 @@ document.addEventListener("DOMContentLoaded", () => {
       description: "Add the actual description of your second activity here.",
       technologies: ["HTML", "CSS"],
       icon: "02",
-      href: "./activity2.html"
+      href: "./activity2.html",
+      image: "./images/norn.jpg"
     },
     {
       number: "03",
@@ -178,6 +180,7 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ==========================================
      5. GENERATE ACTIVITY CARDS (portfolio.html)
   ========================================== */
+
   const projectsGrid = document.getElementById("projectsGrid");
 
   function renderActivities() {
@@ -191,6 +194,7 @@ document.addEventListener("DOMContentLoaded", () => {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Open ${escapeHTML(activity.title)} in a new tab"
+        ${activity.image ? `style="background-image: linear-gradient(180deg, rgba(12, 12, 14, 0.72), rgba(12, 12, 14, 0.9)), url('${escapeHTML(activity.image)}'); background-size: cover; background-position: center;"` : ""}
       >
         <div class="project-number">
           <span>ACTIVITY / ${escapeHTML(activity.number)}</span>
