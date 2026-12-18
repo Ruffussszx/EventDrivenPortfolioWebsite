@@ -391,5 +391,49 @@ document.addEventListener("DOMContentLoaded", () => {
       map.invalidateSize();
     }, 500);
   }
+/* ==========================================
+11. CONTACT PAGE MAP - MY ADDRESS ONLY (contact.html)
+  ========================================== */
+  const contactMapElement = document.getElementById("contactMap");
 
+  if (contactMapElement && typeof L !== "undefined") {
+    // Replace with your exact coordinates from Google Maps
+    const myLat = 8.423905563257819;
+    const myLng = 124.81157769621531;
+    const myAddress = "Manolo Fortich, Bukidnon, Philippines";
+
+    const contactMap = L.map("contactMap", {
+      scrollWheelZoom: true
+    }).setView([myLat, myLng], 15);
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      maxZoom: 19
+    }).addTo(contactMap);
+
+    const homeIcon = L.divIcon({
+      className: "custom-map-marker",
+      html: `
+        <div style="
+          width: 17px;
+          height: 17px;
+          border-radius: 50%;
+          background: #f04455;
+          border: 3px solid white;
+          box-shadow: 0 0 15px #f04455;
+        "></div>
+      `,
+      iconSize: [17, 17],
+      iconAnchor: [8, 8]
+    });
+
+    L.marker([myLat, myLng], { icon: homeIcon })
+      .addTo(contactMap)
+      .bindPopup(`<strong>Home</strong><br><span>${escapeHTML(myAddress)}</span>`)
+      .openPopup();
+
+    setTimeout(() => {
+      contactMap.invalidateSize();
+    }, 500);
+  }
 });

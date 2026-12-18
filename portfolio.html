@@ -3,78 +3,82 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#09070f">
+  <meta name="theme-color" content="#0c0c0e">
   <title>PORTFOLIO | VYNN GILIG</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
 
-  <div class="noise"></div>
+  <div class="dashboard-layout">
 
-  <!-- NAVIGATION BAR -->
-  <header class="navbar">
-    <a href="index.html" class="logo">
-      V<span>G</span><small>.</small>
-    </a>
-
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
-      ☰
-    </button>
-
-    <nav id="navMenu">
-      <a href="home.html" class="nav-link">HOME</a>
-      <a href="portfolio.html" class="nav-link active">PORTFOLIO</a>
-      <a href="contact.html" class="nav-link">CONTACT</a>
-    </nav>
-
-    <a href="contact.html" class="nav-cta">LET'S CONNECT ↗</a>
-  </header>
-
-  <main>
-
-    <!-- PORTFOLIO SECTION -->
-    <section class="section portfolio-section" id="portfolio">
-      <div class="section-heading">
-        <span class="section-index">03 / SELECTED WORKS</span>
-        <h2>MY <span>ACTIVITIES.</span></h2>
-        <p>
-          A collection of my academic activities and programming projects.
-        </p>
+    <!-- FIXED LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <a href="index.html" class="logo">V<span>G</span><small>.</small></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
       </div>
 
-      <div class="portfolio-toolbar">
-        <span>PROJECT ARCHIVE / 13 ACTIVITIES</span>
-        <span class="archive-status">
-          <span class="pulse"></span> PROJECT COLLECTION
-        </span>
+      <div class="sidebar-profile">
+        <img src="./images/chahaein.png" alt="Vynn Ruffus L. Gilig">
+        <h2>VYNN RUFFUS<br><span>L. GILIG</span></h2>
+        <p class="role-badge">BSIT STUDENT · NBSC</p>
       </div>
 
-      <!-- Cards are dynamically injected here by js/script.js -->
-      <div class="projects-grid" id="projectsGrid"></div>
+      <nav id="navMenu" class="sidebar-nav">
+        <a href="home.html" class="nav-link">01 / HOME & ABOUT</a>
+        <a href="portfolio.html" class="nav-link active">02 / ACTIVITIES (13)</a>
+        <a href="contact.html" class="nav-link">03 / CONTACT & MAP</a>
+      </nav>
 
-      <div class="portfolio-note">
-        <span>END OF PROJECT ARCHIVE</span>
-        <span>13 / 13</span>
+      <div class="sidebar-footer">
+        <div class="sidebar-socials">
+          <a href="https://github.com/Ruffussszx" target="_blank" rel="noopener">GITHUB ↗</a>
+          <a href="https://instagram.com/raizennnxvz" target="_blank" rel="noopener">INSTAGRAM ↗</a>
+        </div>
+        <a href="contact.html" class="nav-cta">LET'S CONNECT ↗</a>
       </div>
-    </section>
+    </aside>
 
-    <!-- FOOTER -->
-    <footer class="footer">
-      <a href="index.html" class="logo">V<span>G</span><small>.</small></a>
-      <p>DESIGNED & DEVELOPED BY VYNN RUFFUS L. GILIG</p>
-      <span>© <span id="year"></span> ALL RIGHTS RESERVED.</span>
-    </footer>
+    <!-- RIGHT SCROLLABLE WORKSPACE -->
+    <main class="workspace">
 
-  </main>
+      <section class="workspace-section" id="portfolio">
+        <div class="section-heading">
+          <span class="section-index">02 / SELECTED WORKS</span>
+          <h2>MY <span>ACTIVITIES.</span></h2>
+          <p>A collection of my 13 academic activities and programming projects.</p>
+        </div>
+
+        <div class="portfolio-toolbar">
+          <span>PROJECT ARCHIVE / 13 ACTIVITIES</span>
+          <span class="archive-status">
+            <span class="pulse"></span> DYNAMICALLY RENDERED VIA JS
+          </span>
+        </div>
+
+        <!-- Activity cards generated automatically by js/script.js -->
+        <div class="projects-grid" id="projectsGrid"></div>
+
+        <div class="portfolio-note">
+          <span>END OF PROJECT ARCHIVE</span>
+          <span>13 / 13</span>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>DESIGNED & DEVELOPED BY VYNN RUFFUS L. GILIG</p>
+        <span>© <span id="year"></span> ALL RIGHTS RESERVED.</span>
+      </footer>
+
+    </main>
+  </div>
 
   <button id="backToTop" aria-label="Back to top">↑</button>
-
   <script src="script.js"></script>
 </body>
 </html>

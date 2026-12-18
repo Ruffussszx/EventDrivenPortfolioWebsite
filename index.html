@@ -3,57 +3,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#09070f">
-  <meta name="description" content="Vynn Ruffus L. Gilig — IT Student Portfolio">
-  <title>VYNN GILIG | Welcome</title>
+  <meta name="theme-color" content="#0c0c0e">
+  <title>Website Portfolio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Link to external CSS inside the css/ folder -->
+  <!-- External stylesheet inside css/ folder -->
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <!-- Subtle background grain overlay -->
-  <div class="noise"></div>
-
-  <!-- Full-screen Landing Entry Section -->
-  <main class="hero landing-entry">
-    <div class="hero-grid"></div>
-
-    <div class="hero-content">
-      <div class="availability">
+  <main class="landing-wrapper">
+    <div class="landing-box">
+      <div class="status-pill">
         <span class="pulse"></span>
-        STUDENT DEVELOPER · PHILIPPINES
+        BSIT 2ND YEAR · NORTHERN BUKIDNON STATE COLLEGE
       </div>
 
-      <p class="eyebrow">WELCOME TO MY DIGITAL WORLD</p>
+      <p class="eyebrow">PORTFOLIO WORKSPACE v2.0</p>
 
       <h1>
         VYNN RUFFUS<br>
         <span>L. GILIG</span>
       </h1>
 
-      <div class="hero-line"></div>
-
-      <h2>BSIT STUDENT · <span>NORTHERN BUKIDNON STATE COLLEGE</span></h2>
-
-      <p class="hero-description">
-        Click the button below to enter my separated, event-driven portfolio website.
+      <p class="landing-desc">
+        Welcome to my modular, event-driven digital portfolio. Explore my 
+        background, technical stack, 13 academic activities, and community map.
       </p>
 
-      <div class="hero-buttons">
-        <!-- Event-driven button handled in js/script.js -->
+      <div class="landing-actions">
+        <!-- Event listener in js/script.js redirects to home.html -->
         <button id="enterPortfolioBtn" class="btn btn-primary">
-          ENTER PORTFOLIO ↗
+          LAUNCH WORKSPACE ↗
         </button>
+        <a href="portfolio.html" class="btn btn-outline">
+          JUMP TO 13 ACTIVITIES
+        </a>
       </div>
     </div>
   </main>
 
-  <!-- Link to external JS inside the js/ folder -->
+  <!-- External script inside js/ folder -->
   <script src="script.js"></script>
 </body>
 </html>
